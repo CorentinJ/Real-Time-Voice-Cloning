@@ -128,7 +128,7 @@ def split_on_silences(wav_fpath, words, end_times, hparams):
 
     # Profile the noise from the silences and perform noise reduction on the waveform
     silence_times = [[start_times[i], end_times[i]] for i in breaks]
-    silence_times = (np.array(silence_times) * hparams.sample_rate).astype(np.int)
+    silence_times = (np.array(silence_times) * hparams.sample_rate).astype(int)
     noisy_wav = np.concatenate([wav[stime[0]:stime[1]] for stime in silence_times])
     if len(noisy_wav) > hparams.sample_rate * 0.02:
         profile = logmmse.profile_noise(noisy_wav, hparams.sample_rate)
@@ -160,7 +160,7 @@ def split_on_silences(wav_fpath, words, end_times, hparams):
 
     # Split the utterance
     segment_times = [[end_times[start], start_times[end]] for start, end in segments]
-    segment_times = (np.array(segment_times) * hparams.sample_rate).astype(np.int)
+    segment_times = (np.array(segment_times) * hparams.sample_rate).astype(int)
     wavs = [wav[segment_time[0]:segment_time[1]] for segment_time in segment_times]
     texts = [" ".join(words[start + 1:end]).replace("  ", " ") for start, end in segments]
 
