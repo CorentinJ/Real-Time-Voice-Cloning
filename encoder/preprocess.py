@@ -92,7 +92,8 @@ def _preprocess_speaker(speaker_dir: Path, datasets_root: Path, out_dir: Path, s
             # Check if the target output file already exists
             out_fname = "_".join(in_fpath.relative_to(speaker_dir).parts)
             out_fname = out_fname.replace(".%s" % extension, ".npy")
-            if skip_existing and out_fname in existing_fnames:
+            listed = skip_existing and out_fname in existing_fnames
+            if listed and speaker_out_dir.joinpath(out_fname).is_file():
                 continue
 
             # Load and preprocess the waveform
@@ -107,7 +108,8 @@ def _preprocess_speaker(speaker_dir: Path, datasets_root: Path, out_dir: Path, s
 
             out_fpath = speaker_out_dir.joinpath(out_fname)
             np.save(out_fpath, frames)
-            sources_file.write("%s,%s\n" % (out_fname, in_fpath))
+            if not listed:
+                sources_file.write("%s,%s\n" % (out_fname, in_fpath))
             audio_durs.append(len(wav) / sampling_rate)
 
     sources_file.close()
